@@ -14,14 +14,9 @@
       --dark: #2D2A32;
       --light-purple: #EDE7FF;
       --soft-pink: #FFE4F1;
-      --soft-yellow: #FFF8E1;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -30,7 +25,6 @@
       line-height: 1.6;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -75,21 +69,15 @@
       font-size: 0.95rem;
     }
 
-    .header-links a:hover {
-      color: var(--purple);
-    }
+    .header-links a:hover { color: var(--purple); }
 
-    /* Hero */
     .hero {
       padding: 4rem 1.5rem 3.5rem;
       background: linear-gradient(165deg, var(--cream) 0%, #FFF0F5 45%, #F3EAFF 100%);
       text-align: center;
     }
 
-    .hero-content {
-      max-width: 700px;
-      margin: 0 auto;
-    }
+    .hero-content { max-width: 700px; margin: 0 auto; }
 
     .eyebrow {
       display: inline-block;
@@ -109,10 +97,7 @@
       margin-bottom: 1rem;
     }
 
-    .hero h1 em {
-      font-style: normal;
-      color: var(--pink);
-    }
+    .hero h1 em { font-style: normal; color: var(--pink); }
 
     .hero p {
       font-size: 1.1rem;
@@ -162,19 +147,10 @@
       border: 2px solid var(--purple);
     }
 
-    .btn-outline:hover {
-      background: var(--light-purple);
-    }
+    .btn-outline:hover { background: var(--light-purple); }
 
-    /* Section common */
-    section {
-      padding: 4rem 1.5rem;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
+    section { padding: 4rem 1.5rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
 
     .section-head {
       text-align: center;
@@ -187,15 +163,9 @@
       margin-bottom: 0.5rem;
     }
 
-    .section-head p {
-      color: #666;
-      font-size: 1.05rem;
-    }
+    .section-head p { color: #666; font-size: 1.05rem; }
 
-    /* Products */
-    .products {
-      background: white;
-    }
+    .products { background: white; }
 
     .product-grid {
       display: grid;
@@ -230,6 +200,7 @@
       height: 200px;
       object-fit: cover;
       display: block;
+      background: #f5f0eb;
     }
 
     .product-info {
@@ -248,20 +219,37 @@
       margin-bottom: 0.9rem;
     }
 
+    .product-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
     .product-check {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.9rem;
+      gap: 0.4rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--purple);
     }
 
     .product-check input {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       accent-color: var(--purple);
       cursor: pointer;
+    }
+
+    .view-details {
+      font-size: 0.85rem;
+      color: var(--pink);
+      font-weight: 600;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
     }
 
     .tag {
@@ -274,9 +262,9 @@
       font-weight: 700;
       padding: 0.25rem 0.6rem;
       border-radius: 999px;
+      z-index: 2;
     }
 
-    /* Enquiry bar */
     .enquiry-bar {
       position: sticky;
       bottom: 0;
@@ -288,9 +276,7 @@
       display: none;
     }
 
-    .enquiry-bar.show {
-      display: block;
-    }
+    .enquiry-bar.show { display: block; }
 
     .enquiry-inner {
       max-width: 1100px;
@@ -302,31 +288,16 @@
       flex-wrap: wrap;
     }
 
-    .enquiry-text {
-      font-size: 0.95rem;
-      color: #555;
-    }
+    .enquiry-text { font-size: 0.95rem; color: #555; }
+    .enquiry-text strong { color: var(--purple); }
 
-    .enquiry-text strong {
-      color: var(--purple);
-    }
-
-    /* About */
     .about {
       background: linear-gradient(180deg, #FFF0F5 0%, var(--cream) 100%);
       text-align: center;
     }
 
-    .about-content {
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    .about-content p {
-      color: #555;
-      margin-bottom: 1rem;
-      font-size: 1.05rem;
-    }
+    .about-content { max-width: 640px; margin: 0 auto; }
+    .about-content p { color: #555; margin-bottom: 1rem; font-size: 1.05rem; }
 
     .highlights {
       display: flex;
@@ -346,11 +317,7 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.05);
     }
 
-    /* Contact */
-    .contact {
-      background: white;
-      text-align: center;
-    }
+    .contact { background: white; text-align: center; }
 
     .contact-buttons {
       display: flex;
@@ -360,7 +327,6 @@
       margin-top: 1.5rem;
     }
 
-    /* Footer */
     footer {
       background: var(--purple);
       color: white;
@@ -375,24 +341,133 @@
       margin: 0 0.6rem;
     }
 
-    /* Responsive */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal {
+      background: white;
+      border-radius: 20px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      animation: modalIn 0.25s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: white;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #888;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .modal-img {
+      width: 100%;
+      display: block;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .modal-body { padding: 1.5rem; }
+
+    .modal-body h3 {
+      font-size: 1.4rem;
+      color: var(--purple);
+      margin-bottom: 0.6rem;
+    }
+
+    .modal-body p {
+      color: #555;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .modal-section { margin-top: 1.2rem; }
+
+    .modal-section h4 {
+      font-size: 0.95rem;
+      color: var(--pink);
+      margin-bottom: 0.6rem;
+    }
+
+    .option-list {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .option-list li {
+      background: var(--cream);
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .option-list li::before {
+      content: "✦";
+      color: var(--purple);
+      font-size: 0.8rem;
+    }
+
+    .choose-note {
+      background: var(--light-purple);
+      color: var(--purple);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 0.8rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
     @media (max-width: 600px) {
-      .header-links {
-        display: none;
-      }
-      .product-grid {
-        grid-template-columns: 1fr;
-      }
+      .header-links { display: none; }
+      .product-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <header>
     <div class="header-inner">
       <a href="#" class="brand">
-        <img src="images/123527f3-9d1c-4f86-a2b7-9ae7d1c8d206.jpg" alt="JW Just Wishes">
+        <img src="images/mascot.jpg" alt="JW Just Wishes">
         JW Just Wishes
       </a>
       <div class="header-links">
@@ -403,7 +478,6 @@
     </div>
   </header>
 
-  <!-- Hero -->
   <section class="hero">
     <div class="hero-content">
       <span class="eyebrow">Making every wish come true ✨</span>
@@ -413,98 +487,111 @@
     </div>
   </section>
 
-  <!-- Products -->
   <section class="products" id="products">
     <div class="container">
       <div class="section-head">
         <h2>Our Gift Packs</h2>
-        <p>Select the ones you’re interested in, then send them to us via WhatsApp</p>
+        <p>Tap a pack to see what’s inside, then select the ones you like</p>
       </div>
 
       <div class="product-grid" id="productGrid">
 
-        <!-- Product 1 -->
-        <div class="product-card" data-name="Signature 3D Wonder Box" onclick="toggleProduct(this)">
+        <div class="product-card" data-name="Signature 3D Wonder Box" data-id="wonder">
           <span class="tag">Popular</span>
-          <img src="images/p1.jpg" alt="Signature 3D Wonder Box">
+          <img src="images/products/product-3d-keepsake-box.jpg" alt="Signature 3D Wonder Box" onclick="openModal('wonder')">
           <div class="product-info">
             <h3>Signature 3D Wonder Box</h3>
-            <p>Our premium keepsake box with custom 3D-printed name and special little surprises.</p>
-            <label class="product-check" onclick="event.stopPropagation()">
-              <input type="checkbox" onchange="updateSelection()"> Select this pack
-            </label>
+            <p>Premium keepsake box with custom 3D-printed items. Choose 2 keepsakes!</p>
+            <div class="product-actions">
+              <label class="product-check" onclick="event.stopPropagation()">
+                <input type="checkbox" onchange="updateSelection()"> Select
+              </label>
+              <button class="view-details" onclick="openModal('wonder')">View details →</button>
+            </div>
           </div>
         </div>
 
-        <!-- Product 2 -->
-        <div class="product-card" data-name="Engraved Canvas Pack" onclick="toggleProduct(this)">
-          <img src="images/p2.jpg" alt="Engraved Canvas Pack">
+        <div class="product-card" data-name="Engraved Canvas Pack" data-id="canvas">
+          <img src="images/products/product-engraved-canvas.jpg" alt="Engraved Canvas Pack" onclick="openModal('canvas')">
           <div class="product-info">
             <h3>Engraved Canvas Pack</h3>
-            <p>Personalised laser-engraved canvas with thoughtful extras — perfect as a lasting keepsake.</p>
-            <label class="product-check" onclick="event.stopPropagation()">
-              <input type="checkbox" onchange="updateSelection()"> Select this pack
-            </label>
+            <p>Personalised laser-engraved items + fun activity extras.</p>
+            <div class="product-actions">
+              <label class="product-check" onclick="event.stopPropagation()">
+                <input type="checkbox" onchange="updateSelection()"> Select
+              </label>
+              <button class="view-details" onclick="openModal('canvas')">View details →</button>
+            </div>
           </div>
         </div>
 
-        <!-- Product 3 -->
-        <div class="product-card" data-name="Magic Routine SPARK Pack" onclick="toggleProduct(this)">
-          <img src="images/p3.jpg" alt="Magic Routine SPARK Pack">
+        <div class="product-card" data-name="Magic Routine SPARK Pack" data-id="spark">
+          <img src="images/products/product-routine-spark.jpg" alt="Magic Routine SPARK Pack" onclick="openModal('spark')">
           <div class="product-info">
             <h3>Magic Routine SPARK Pack</h3>
-            <p>Fun-filled party pack designed to spark joy — great for younger kids and parties.</p>
-            <label class="product-check" onclick="event.stopPropagation()">
-              <input type="checkbox" onchange="updateSelection()"> Select this pack
-            </label>
+            <p>Fun-filled party pack designed to spark joy for younger kids.</p>
+            <div class="product-actions">
+              <label class="product-check" onclick="event.stopPropagation()">
+                <input type="checkbox" onchange="updateSelection()"> Select
+              </label>
+              <button class="view-details" onclick="openModal('spark')">View details →</button>
+            </div>
           </div>
         </div>
 
-        <!-- Product 4 -->
-        <div class="product-card" data-name="Magic Routine CHARM Pack" onclick="toggleProduct(this)">
-          <img src="images/p4.jpg" alt="Magic Routine CHARM Pack">
+        <div class="product-card" data-name="Magic Routine CHARM Pack" data-id="charm">
+          <img src="images/products/product-routine-charm.jpg" alt="Magic Routine CHARM Pack" onclick="openModal('charm')">
           <div class="product-info">
             <h3>Magic Routine CHARM Pack</h3>
-            <p>Charming collection of little treasures and personalised touches for special celebrations.</p>
-            <label class="product-check" onclick="event.stopPropagation()">
-              <input type="checkbox" onchange="updateSelection()"> Select this pack
-            </label>
+            <p>Charming collection of little treasures for special celebrations.</p>
+            <div class="product-actions">
+              <label class="product-check" onclick="event.stopPropagation()">
+                <input type="checkbox" onchange="updateSelection()"> Select
+              </label>
+              <button class="view-details" onclick="openModal('charm')">View details →</button>
+            </div>
           </div>
         </div>
 
-        <!-- Product 5 -->
-        <div class="product-card" data-name="Standard Fun Pack" onclick="toggleProduct(this)">
-          <img src="images/p5.jpg" alt="Standard Fun Pack">
+        <div class="product-card" data-name="Standard Fun Pack" data-id="fun">
+          <img src="images/products/product-standard-fun.jpg" alt="Standard Fun Pack" onclick="openModal('fun')">
           <div class="product-info">
             <h3>Standard Fun Pack</h3>
-            <p>A cheerful goodie bag packed with fun items — ideal for party favours.</p>
-            <label class="product-check" onclick="event.stopPropagation()">
-              <input type="checkbox" onchange="updateSelection()"> Select this pack
-            </label>
+            <p>Cheerful goodie bag packed with fun items — ideal for party favours.</p>
+            <div class="product-actions">
+              <label class="product-check" onclick="event.stopPropagation()">
+                <input type="checkbox" onchange="updateSelection()"> Select
+              </label>
+              <button class="view-details" onclick="openModal('fun')">View details →</button>
+            </div>
           </div>
         </div>
 
-        <!-- Product 6 -->
-        <div class="product-card" data-name="Standard Discovery Pack" onclick="toggleProduct(this)">
-          <img src="images/p6.jpg" alt="Standard Discovery Pack">
+        <div class="product-card" data-name="Standard Discovery Pack" data-id="discovery">
+          <img src="images/products/product-standard-discovery.jpg" alt="Standard Discovery Pack" onclick="openModal('discovery')">
           <div class="product-info">
             <h3>Standard Discovery Pack</h3>
-            <p>Encourage curiosity with a mix of interesting little finds and personalised touches.</p>
-            <label class="product-check" onclick="event.stopPropagation()">
-              <input type="checkbox" onchange="updateSelection()"> Select this pack
-            </label>
+            <p>Encourage curiosity with interesting little finds and personalised touches.</p>
+            <div class="product-actions">
+              <label class="product-check" onclick="event.stopPropagation()">
+                <input type="checkbox" onchange="updateSelection()"> Select
+              </label>
+              <button class="view-details" onclick="openModal('discovery')">View details →</button>
+            </div>
           </div>
         </div>
 
-        <!-- Product 7 -->
-        <div class="product-card" data-name="Standard Creative Pack" onclick="toggleProduct(this)">
-          <img src="images/p7.jpg" alt="Standard Creative Pack">
+        <div class="product-card" data-name="Standard Creative Pack" data-id="creative">
+          <img src="images/products/product-standard-creative.jpg" alt="Standard Creative Pack" onclick="openModal('creative')">
           <div class="product-info">
             <h3>Standard Creative Pack</h3>
             <p>Inspire little artists with creative goodies and a personalised name tag.</p>
-            <label class="product-check" onclick="event.stopPropagation()">
-              <input type="checkbox" onchange="updateSelection()"> Select this pack
-            </label>
+            <div class="product-actions">
+              <label class="product-check" onclick="event.stopPropagation()">
+                <input type="checkbox" onchange="updateSelection()"> Select
+              </label>
+              <button class="view-details" onclick="openModal('creative')">View details →</button>
+            </div>
           </div>
         </div>
 
@@ -512,7 +599,6 @@
     </div>
   </section>
 
-  <!-- Sticky Enquiry Bar -->
   <div class="enquiry-bar" id="enquiryBar">
     <div class="enquiry-inner">
       <div class="enquiry-text">
@@ -524,7 +610,6 @@
     </div>
   </div>
 
-  <!-- About -->
   <section class="about" id="about">
     <div class="container">
       <div class="section-head">
@@ -547,7 +632,6 @@
     </div>
   </section>
 
-  <!-- Contact -->
   <section class="contact" id="contact">
     <div class="container">
       <div class="section-head">
@@ -565,7 +649,6 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
     <p>© 2026 JW Just Wishes · Making every wish come true, one gift at a time</p>
     <p style="margin-top: 0.6rem;">
@@ -574,12 +657,118 @@
     </p>
   </footer>
 
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modalContent">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div id="modalInner"></div>
+    </div>
+  </div>
+
   <script>
-    function toggleProduct(card) {
-      const checkbox = card.querySelector('input[type="checkbox"]');
-      checkbox.checked = !checkbox.checked;
-      card.classList.toggle('selected', checkbox.checked);
-      updateSelection();
+    const productDetails = {
+      wonder: {
+        title: "Signature 3D Wonder Box",
+        img: "images/product-3d-keepsake-box.jpg",
+        desc: "Our premium personalised gift box. Includes a custom-designed box with the child’s name and theme, plus 3D-printed keepsakes made just for them.",
+        note: "✨ Mix and match! Choose any 2 of the 3D-printed keepsakes below:",
+        options: [
+          "3D-Printed Flickering Light",
+          "3D-Printed Desk Organiser",
+          "3D-Printed Dinosaur Egg (with dinosaur)",
+          "3D-Printed Milk Box Holder (Personalised)"
+        ]
+      },
+      canvas: {
+        title: "Engraved Canvas Pack",
+        img: "images/product-engraved-canvas.jpg",
+        desc: "A lovely activity + keepsake pack featuring laser-engraved items and fun creative extras. Perfect for birthdays!",
+        note: "🎁 What’s included:",
+        options: [
+          "Paint-Your-Own Laser-Engraved Magnet",
+          "Color-Your-Own Hand Fan",
+          "Bubble Blower",
+          "Acrylic Markers"
+        ]
+      },
+      spark: {
+        title: "Magic Routine SPARK Pack",
+        img: "images/product-fun.jpg",
+        desc: "A fun-filled party pack designed to spark joy — especially great for younger kids and parties.",
+        note: "Contents can be customised. Contact us for current options!",
+        options: ["Personalised name tag", "Fun party goodies", "Wish card"]
+      },
+      charm: {
+        title: "Magic Routine CHARM Pack",
+        img: "images/product-wonder.jpg",
+        desc: "Charming collection of little treasures and personalised touches for special celebrations.",
+        note: "Contents can be customised. Contact us for current options!",
+        options: ["Personalised name tag", "Charming little keepsakes", "Wish card"]
+      },
+      fun: {
+        title: "Standard Fun Pack",
+        img: "images/product-fun.jpg",
+        desc: "A cheerful goodie bag packed with fun items — ideal for party favours.",
+        note: "Typical contents:",
+        options: ["Personalised name tag", "Small toys & stickers", "Wish card"]
+      },
+      discovery: {
+        title: "Standard Discovery Pack",
+        img: "images/product-wonder.jpg",
+        desc: "Encourage curiosity with a mix of interesting little finds and personalised touches.",
+        note: "Typical contents:",
+        options: ["Personalised name tag", "Discovery-themed goodies", "Wish card"]
+      },
+      creative: {
+        title: "Standard Creative Pack",
+        img: "images/product-canvas.jpg",
+        desc: "Inspire little artists with creative goodies and a personalised name tag.",
+        note: "Typical contents:",
+        options: ["Personalised name tag", "Creative activity items", "Wish card"]
+      }
+    };
+
+    function openModal(id) {
+      const data = productDetails[id];
+      if (!data) return;
+
+      let optionsHtml = data.options.map(o => `<li>${o}</li>`).join('');
+
+      document.getElementById('modalInner').innerHTML = `
+        <img src="${data.img}" alt="${data.title}" class="modal-img">
+        <div class="modal-body">
+          <h3>${data.title}</h3>
+          <p>${data.desc}</p>
+          <div class="modal-section">
+            <div class="choose-note">${data.note}</div>
+            <ul class="option-list">${optionsHtml}</ul>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-primary" onclick="selectFromModal('${id}')">Select this pack</button>
+            <button class="btn btn-outline" onclick="closeModal()">Close</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('modalOverlay').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(e) {
+      if (e && e.target !== document.getElementById('modalOverlay') && !e.target.classList.contains('modal-close') && e.type !== 'click') return;
+      if (e && e.target && e.target.closest && e.target.closest('.modal') && !e.target.classList.contains('modal-close')) return;
+      document.getElementById('modalOverlay').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    function selectFromModal(id) {
+      const card = document.querySelector('.product-card[data-id="' + id + '"]');
+      if (card) {
+        const checkbox = card.querySelector('input[type="checkbox"]');
+        checkbox.checked = true;
+        card.classList.add('selected');
+        updateSelection();
+      }
+      document.getElementById('modalOverlay').classList.remove('show');
+      document.body.style.overflow = '';
     }
 
     function updateSelection() {
@@ -590,14 +779,9 @@
         card.classList.toggle('selected', checked);
         if (checked) count++;
       });
-
       document.getElementById('selectedCount').textContent = count;
       const bar = document.getElementById('enquiryBar');
-      if (count > 0) {
-        bar.classList.add('show');
-      } else {
-        bar.classList.remove('show');
-      }
+      bar.classList.toggle('show', count > 0);
     }
 
     function sendWhatsApp() {
@@ -613,15 +797,22 @@
         return;
       }
 
-      let message = "Hi JW Just Wishes! 👋\n\nI'm interested in the following pack(s):\n\n";
+      let message = "Hi JW Just Wishes! 👋\\n\\nI'm interested in the following pack(s):\\n\\n";
       selected.forEach((name, i) => {
-        message += `${i + 1}. ${name}\n`;
+        message += (i + 1) + ". " + name + "\\n";
       });
-      message += "\nCould you please share more details? Thank you!";
+      message += "\\nCould you please share more details? Thank you!";
 
       const url = "https://wa.me/6592359383?text=" + encodeURIComponent(message);
       window.open(url, '_blank');
     }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.getElementById('modalOverlay').classList.remove('show');
+        document.body.style.overflow = '';
+      }
+    });
   </script>
 </body>
 </html>
