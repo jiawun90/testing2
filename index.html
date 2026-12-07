@@ -1,254 +1,627 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JW Just Wishes — Personalised Gifts, Made With Love</title>
-<meta name="description" content="Custom 3D-printed and laser-engraved keepsakes, personalised gift boxes and party favours, made in Singapore.">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="styles.css">
-<link rel="icon" type="image/png" href="images/logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JW Just Wishes — Personalised Gifts, Made With Love</title>
+  <meta name="description" content="Cute custom 3D-printed keepsakes, personalised gift boxes and party favours for kids. Made with love in Singapore.">
+  <style>
+    :root {
+      --yellow: #F6D64A;
+      --purple: #7C5CDB;
+      --pink: #F472B6;
+      --cream: #FFF7ED;
+      --dark: #2D2A32;
+      --light-purple: #EDE7FF;
+      --soft-pink: #FFE4F1;
+      --soft-yellow: #FFF8E1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 247, 237, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid rgba(124, 92, 219, 0.12);
+      padding: 0.9rem 1.5rem;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--purple);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--yellow);
+    }
+
+    .header-links a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .header-links a:hover {
+      color: var(--purple);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 1.5rem 3.5rem;
+      background: linear-gradient(165deg, var(--cream) 0%, #FFF0F5 45%, #F3EAFF 100%);
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--soft-pink);
+      color: var(--pink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--purple);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--pink);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 1.8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.7rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--purple);
+      color: white;
+      box-shadow: 0 6px 20px rgba(124, 92, 219, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #6A4BC7;
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-whatsapp:hover {
+      background: #1ebe57;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--purple);
+      border: 2px solid var(--purple);
+    }
+
+    .btn-outline:hover {
+      background: var(--light-purple);
+    }
+
+    /* Section common */
+    section {
+      padding: 4rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      color: var(--purple);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-head p {
+      color: #666;
+      font-size: 1.05rem;
+    }
+
+    /* Products */
+    .products {
+      background: white;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--cream);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      transition: all 0.25s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      border-color: var(--yellow);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(124, 92, 219, 0.12);
+    }
+
+    .product-card.selected {
+      border-color: var(--purple);
+      background: var(--light-purple);
+      box-shadow: 0 8px 25px rgba(124, 92, 219, 0.2);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-info {
+      padding: 1.2rem 1.3rem 1.4rem;
+    }
+
+    .product-info h3 {
+      font-size: 1.1rem;
+      color: var(--purple);
+      margin-bottom: 0.4rem;
+    }
+
+    .product-info p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 0.9rem;
+    }
+
+    .product-check {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--purple);
+    }
+
+    .product-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--purple);
+      cursor: pointer;
+    }
+
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--yellow);
+      color: var(--dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    /* Enquiry bar */
+    .enquiry-bar {
+      position: sticky;
+      bottom: 0;
+      background: white;
+      border-top: 2px solid rgba(124, 92, 219, 0.15);
+      padding: 1rem 1.5rem;
+      box-shadow: 0 -8px 30px rgba(0,0,0,0.06);
+      z-index: 90;
+      display: none;
+    }
+
+    .enquiry-bar.show {
+      display: block;
+    }
+
+    .enquiry-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .enquiry-text {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .enquiry-text strong {
+      color: var(--purple);
+    }
+
+    /* About */
+    .about {
+      background: linear-gradient(180deg, #FFF0F5 0%, var(--cream) 100%);
+      text-align: center;
+    }
+
+    .about-content {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .about-content p {
+      color: #555;
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+      margin: 1.8rem 0 2rem;
+    }
+
+    .highlight {
+      background: white;
+      padding: 0.45rem 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--purple);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    /* Contact */
+    .contact {
+      background: white;
+      text-align: center;
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--purple);
+      color: white;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      color: var(--yellow);
+      text-decoration: none;
+      margin: 0 0.6rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .header-links {
+        display: none;
+      }
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<header class="nav">
-  <div class="nav-inner">
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-      <span></span><span></span><span></span>
-    </button>
-    <a href="index.html" class="brand">
-      <img src="images/NewLogo.png" alt="JW Just Wishes" class="brand-mark-img">
-      <span class="brand-word">JW Just Wishes</span>
-    </a>
-    <nav class="nav-links" id="navLinks">
-      <a href="shop.html">Shop</a>
-      <a href="how.html">How it works</a>
-      <a href="contact.html">Contact</a>
-      <a href="story.html">Our Story</a>
-    </nav>
-   <button class="cart-toggle" id="cartToggle" aria-label="Open cart">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h2l2.4 12.2a2 2 0 002 1.8h8.4a2 2 0 002-1.8L21 8H6"/><circle cx="9.5" cy="21" r="1.4"/><circle cx="17.5" cy="21" r="1.4"/></svg>
-      <span id="cartCount">0</span>
-    </button>
-  </div>
-</header>
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <img src="imagine_images/123527f3-9d1c-4f86-a2b7-9ae7d1c8d206.jpg" alt="JW Just Wishes">
+        JW Just Wishes
+      </a>
+      <div class="header-links">
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
 
-<section class="hero" id="top">
-  <div class="hero-copy">
-    <p class="eyebrow">Making every wish come true, one gift at a time</p>
-    <h1>Celebrate with<br><em>custom keepsakes</em></h1>
-    <p class="lede">Curated goodie bags and keepsakes — personalised name tags, theme cards, and thoughtful party favours, crafted for celebrations that feel like you.</p>
-    <div class="hero-actions">
-      <a href="#collections" class="btn btn-primary">Explore Collections</a>
-      <a href="how.html" class="btn">How it works</a>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">Making every wish come true ✨</span>
+      <h1>Cute personalised gifts<br>for <em>little ones</em></h1>
+      <p>Custom 3D-printed keepsakes, personalised gift boxes and party favours — made with love in Singapore for birthdays and celebrations.</p>
+      <a href="#products" class="btn btn-primary">See our packs →</a>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-head">
+        <h2>Our Gift Packs</h2>
+        <p>Select the ones you’re interested in, then send them to us via WhatsApp</p>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+
+        <!-- Product 1 -->
+        <div class="product-card" data-name="Signature 3D Wonder Box" onclick="toggleProduct(this)">
+          <span class="tag">Popular</span>
+          <img src="imagine_images/aac77c6f-8432-43b4-a9c3-dde3ee3ea265.jpg" alt="Signature 3D Wonder Box">
+          <div class="product-info">
+            <h3>Signature 3D Wonder Box</h3>
+            <p>Our premium keepsake box with custom 3D-printed name and special little surprises.</p>
+            <label class="product-check" onclick="event.stopPropagation()">
+              <input type="checkbox" onchange="updateSelection()"> Select this pack
+            </label>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card" data-name="Engraved Canvas Pack" onclick="toggleProduct(this)">
+          <img src="imagine_images/c6c5bf8a-71f5-41d6-918f-6aecbab32724.jpg" alt="Engraved Canvas Pack">
+          <div class="product-info">
+            <h3>Engraved Canvas Pack</h3>
+            <p>Personalised laser-engraved canvas with thoughtful extras — perfect as a lasting keepsake.</p>
+            <label class="product-check" onclick="event.stopPropagation()">
+              <input type="checkbox" onchange="updateSelection()"> Select this pack
+            </label>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card" data-name="Magic Routine SPARK Pack" onclick="toggleProduct(this)">
+          <img src="imagine_images/fcb12a7e-c5bb-4a9f-a717-96ca3abb7b24.jpg" alt="Magic Routine SPARK Pack">
+          <div class="product-info">
+            <h3>Magic Routine SPARK Pack</h3>
+            <p>Fun-filled party pack designed to spark joy — great for younger kids and parties.</p>
+            <label class="product-check" onclick="event.stopPropagation()">
+              <input type="checkbox" onchange="updateSelection()"> Select this pack
+            </label>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card" data-name="Magic Routine CHARM Pack" onclick="toggleProduct(this)">
+          <img src="imagine_images/123527f3-9d1c-4f86-a2b7-9ae7d1c8d206.jpg" alt="Magic Routine CHARM Pack">
+          <div class="product-info">
+            <h3>Magic Routine CHARM Pack</h3>
+            <p>Charming collection of little treasures and personalised touches for special celebrations.</p>
+            <label class="product-check" onclick="event.stopPropagation()">
+              <input type="checkbox" onchange="updateSelection()"> Select this pack
+            </label>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card" data-name="Standard Fun Pack" onclick="toggleProduct(this)">
+          <img src="imagine_images/fcb12a7e-c5bb-4a9f-a717-96ca3abb7b24.jpg" alt="Standard Fun Pack">
+          <div class="product-info">
+            <h3>Standard Fun Pack</h3>
+            <p>A cheerful goodie bag packed with fun items — ideal for party favours.</p>
+            <label class="product-check" onclick="event.stopPropagation()">
+              <input type="checkbox" onchange="updateSelection()"> Select this pack
+            </label>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card" data-name="Standard Discovery Pack" onclick="toggleProduct(this)">
+          <img src="imagine_images/aac77c6f-8432-43b4-a9c3-dde3ee3ea265.jpg" alt="Standard Discovery Pack">
+          <div class="product-info">
+            <h3>Standard Discovery Pack</h3>
+            <p>Encourage curiosity with a mix of interesting little finds and personalised touches.</p>
+            <label class="product-check" onclick="event.stopPropagation()">
+              <input type="checkbox" onchange="updateSelection()"> Select this pack
+            </label>
+          </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="product-card" data-name="Standard Creative Pack" onclick="toggleProduct(this)">
+          <img src="imagine_images/c6c5bf8a-71f5-41d6-918f-6aecbab32724.jpg" alt="Standard Creative Pack">
+          <div class="product-info">
+            <h3>Standard Creative Pack</h3>
+            <p>Inspire little artists with creative goodies and a personalised name tag.</p>
+            <label class="product-check" onclick="event.stopPropagation()">
+              <input type="checkbox" onchange="updateSelection()"> Select this pack
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Enquiry Bar -->
+  <div class="enquiry-bar" id="enquiryBar">
+    <div class="enquiry-inner">
+      <div class="enquiry-text">
+        <strong id="selectedCount">0</strong> pack(s) selected
+      </div>
+      <button class="btn btn-whatsapp" onclick="sendWhatsApp()">
+        💬 Send selected via WhatsApp
+      </button>
     </div>
   </div>
-  <div class="hero-visual">
-    <div class="hero-carousel-container">
-      <div class="carousel-track" id="carouselTrack">
-        <div class="carousel-card active">
-          <img src="images/p1.jpg" alt="Signature 3D Wonder Box">
-          <h4>Signature 3D Wonder Box</h4>
-        </div>
-        <div class="carousel-card">
-          <img src="images/p2.jpg" alt="Engraved Canvas Pack">
-          <h4>Engraved Canvas Pack</h4>
-        </div>
-        <div class="carousel-card">
-          <img src="images/p3.jpg" alt="Magic Routine SPARK Pack">
-          <h4>Magic Routine SPARK</h4>
-        </div>
-        <div class="carousel-card">
-          <img src="images/p4.jpg" alt="Magic Routine CHARM Pack">
-          <h4>Magic Routine CHARM</h4>
-        </div>
-        <div class="carousel-card">
-          <img src="images/p5.jpg" alt="Standard Fun Pack">
-          <h4>Standard Fun Pack</h4>
-        </div>
-        <div class="carousel-card">
-          <img src="images/p6.jpg" alt="Standard Discovery Pack">
-          <h4>Standard Discovery Pack</h4>
-        </div>
-        <div class="carousel-card">
-          <img src="images/p7.jpg" alt="Standard Creative Pack">
-          <h4>Standard Creative Pack</h4>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>About JW Just Wishes</h2>
+      </div>
+      <div class="about-content">
+        <p>
+          We create personalised gifts and party packs that feel special. From custom 3D-printed name tags to thoughtfully packed goodie bags, every item is made with care for the little ones in your life.
+        </p>
+        <p>
+          Based in Singapore, we focus on cute, high-quality keepsakes perfect for birthdays, parties and celebrations.
+        </p>
+        <div class="highlights">
+          <span class="highlight">🎨 Fully customisable</span>
+          <span class="highlight">🧸 Made for kids</span>
+          <span class="highlight">🇸🇬 Based in Singapore</span>
+          <span class="highlight">💛 Made with love</span>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="features-strip">
-  <div class="features-grid">
-    <div class="feature-card">
-      <span class="feature-icon" aria-hidden="true">🎁</span>
-      <h3>Curated &amp; Custom Gift</h3>
-      <p>Pre-packed party bags or tailored to your theme — so you can focus on the celebration.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon" aria-hidden="true">✨</span>
-      <h3>Personalized Keepsakes</h3>
-      <p>Custom-made 3D-printed keepsakes, name tags, and laser-engraved gifts crafted with precision.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon" aria-hidden="true">🇸🇬</span>
-      <h3>Based in Singapore</h3>
-      <p>Local turnarounds, reliable delivery, and designs made for SG celebrations.</p>
-    </div>
-  </div>
-</section>
-
-<section class="shop" style="padding-top: 4rem;">
-  <div class="section-head">
-    <p class="eyebrow">Popular picks</p>
-    <h2>Featured packs</h2>
-    <p class="shop-note">Every pack includes a complimentary wish card. Add a personalised 3D-printed name tag when you customise.</p>
-  </div>
-  <div class="product-grid" id="popularGrid"></div>
-  <div style="text-align: center; margin-top: 2.75rem;">
-    <a href="shop.html" class="btn">View all products</a>
-  </div>
-</section>
-
-<section class="collections-section" id="collections">
-  <div class="section-head">
-    <p class="eyebrow">Collections</p>
-    <h2>Explore our collections</h2>
-    <p class="shop-note">Packs for parties — and singles when you only need one keepsake.</p>
-  </div>
-
-  <div class="collection-cards-container collection-cards-large">
-    <a class="collection-card collection-card-link" href="shop.html?category=signature" aria-label="3D Magic collection">
-      <span class="collection-emoji" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/>
-          <path d="M19 14l.7 2.1L22 17l-2.3.7L19 20l-.7-2.3L16 17l2.3-.9L19 14z"/>
-          <path d="M5 15l.5 1.5L7 17l-1.5.5L5 19l-.5-1.5L3 17l1.5-.5L5 15z"/>
-        </svg>
-      </span>
-      <span class="collection-name">3D Magic</span>
-      <span class="collection-sub">Signature keepsakes</span>
-    </a>
-    <a class="collection-card collection-card-link" href="shop.html?category=magic-routine" aria-label="Routine Fun collection">
-      <span class="collection-emoji" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3l2.4 6.2L21 10l-5 4.2L17.5 21 12 17.5 6.5 21 8 14.2 3 10l6.6-.8L12 3z"/>
-        </svg>
-      </span>
-      <span class="collection-name">Routine Fun</span>
-      <span class="collection-sub">Spark &amp; Charm packs</span>
-    </a>
-    <a class="collection-card collection-card-link" href="shop.html?category=standard" aria-label="Party Packs collection">
-      <span class="collection-emoji" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <ellipse cx="12" cy="9" rx="5.5" ry="6.5"/>
-          <path d="M12 15.5c0 1.5-1 2.5-1 3.5 0 1 .5 1.5 1 1.5s1-.5 1-1.5c0-1-1-2-1-3.5"/>
-          <path d="M10.5 7.5c.8-.8 2-1.2 3.2-1"/>
-        </svg>
-      </span>
-      <span class="collection-name">Party Packs</span>
-      <span class="collection-sub">Standard goodie bags</span>
-    </a>
-    <a class="collection-card collection-card-link" href="shop.html" aria-label="All products">
-      <span class="collection-emoji" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="10" width="18" height="11" rx="1.5"/>
-          <path d="M12 10v11M3 14h18"/>
-          <path d="M12 10c-2.5-4-6-4-6-1.5S9 10 12 10c2.5-4 6-4 6-1.5S15 10 12 10z"/>
-        </svg>
-      </span>
-      <span class="collection-name">All treats</span>
-      <span class="collection-sub">Shop everything</span>
-    </a>
-  </div>
-
-  <a class="singles-inline" href="shop.html?category=singles">
-    <span class="singles-inline-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="3.2"/>
-        <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>
-      </svg>
-    </span>
-    <span class="singles-inline-text">
-      <strong>Looking for singles?</strong>
-      <span>Name tags &amp; individual keepsakes — no full pack needed.</span>
-    </span>
-    <span class="singles-inline-cta">Browse →</span>
-  </a>
-</section>
-
-
-<section class="cta-banner">
-  <p class="eyebrow">Have a unique idea?</p>
-  <h2>Need custom themes or bulk gifts?</h2>
-  <p class="lede">We design custom themes for birthdays, events, and corporate gifting.</p>
-  <a href="contact.html" class="btn btn-primary">Get in touch</a>
-</section>
-
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div>
-      <div class="brand footer-brand">
-        <span class="logo-chip"><img src="images/NewLogo.png" alt="" class="brand-mark-img"></span>
-        <span class="brand-word">JW Just Wishes</span>
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2>Let’s chat</h2>
+        <p>Have questions or want to customise something special? Reach out anytime.</p>
       </div>
-      <p class="footer-tag">Making every wish come true, one gift at a time.<br>Based in Singapore.</p>
-    </div>
-    <div class="footer-links">
-  <a href="shipping.html"><i class="fa-solid fa-truck"></i> Shipping &amp; Delivery</a>
-  <a href="https://facebook.com/profile.php?id=61590632560193" target="_blank" rel="noopener" aria-label="Facebook" class="icon-only-link"><i class="fa-brands fa-facebook"></i></a>
-  <a href="https://instagram.com/jwjustwishes" target="_blank" rel="noopener" aria-label="Instagram" class="icon-only-link"><i class="fa-brands fa-instagram"></i></a>
-  <a href="https://wa.me/6592359383" target="_blank" rel="noopener" aria-label="WhatsApp" class="icon-only-link"><i class="fa-brands fa-whatsapp"></i></a>
-</div>
-  </div>
-</footer>
-
-<div class="cart-overlay" id="cartOverlay"></div>
-<aside class="cart-drawer" id="cartDrawer">
-  <div class="cart-head">
-    <h3>Your cart</h3>
-    <button id="cartClose" aria-label="Close">&times;</button>
-  </div>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="cart-foot">
-    <div class="shipping-nudge" id="shippingNudge"></div>
-    <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">S$0.00</span></div>
-    <div class="cart-subtotal cart-shipping-row"><span>Shipping</span><span id="cartShipping">S$0.00</span></div>
-    <div class="cart-subtotal cart-total-row"><span>Total</span><span id="cartTotal">S$0.00</span></div>
-    <div class="discount-section">
-      <div class="discount-input-group">
-        <input type="text" id="discountCodeInput" placeholder="Discount code" autocomplete="off">
-        <button type="button" id="applyDiscountBtn">Apply</button>
+      <div class="contact-buttons">
+        <a href="https://wa.me/6592359383" class="btn btn-whatsapp" target="_blank" rel="noopener">
+          💬 WhatsApp us
+        </a>
+        <a href="https://instagram.com/jwjustwishes" class="btn btn-outline" target="_blank" rel="noopener">
+          📸 Instagram
+        </a>
       </div>
-      <p id="discountMessage" class="discount-message"></p>
     </div>
-    <button class="btn btn-primary btn-block" id="checkoutBtn">Checkout</button>
-    <p class="cart-note">Secure payment via HitPay.</p>
-  </div>
-</aside>
+  </section>
 
-<!-- Floating 3D mascot (walks along bottom) — replaces old 2D corner mascots -->
-<div class="glb-mascot-track" id="glbMascotTrack" aria-hidden="false">
-  <div class="glb-mascot-container" id="glbMascotContainer">
-    <canvas id="mascotCanvas" aria-label="3D mascot"></canvas>
-    <button type="button" class="glb-mascot-hide" id="glbMascotHide" title="Hide mascot" aria-label="Hide mascot">×</button>
-  </div>
-  <button type="button" class="glb-mascot-recall" id="glbMascotRecall" hidden>
-    <span>Wishy</span>
-  </button>
-</div>
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 JW Just Wishes · Making every wish come true, one gift at a time</p>
+    <p style="margin-top: 0.6rem;">
+      <a href="https://wa.me/6592359383" target="_blank">WhatsApp</a> ·
+      <a href="https://instagram.com/jwjustwishes" target="_blank">Instagram</a>
+    </p>
+  </footer>
 
-<!-- Three.js (ES modules) for mascot.glb -->
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-  }
-}
-</script>
-<script type="module" src="mascot-viewer.js"></script>
-<script src="script.js"></script>
+  <script>
+    function toggleProduct(card) {
+      const checkbox = card.querySelector('input[type="checkbox"]');
+      checkbox.checked = !checkbox.checked;
+      card.classList.toggle('selected', checkbox.checked);
+      updateSelection();
+    }
+
+    function updateSelection() {
+      const cards = document.querySelectorAll('.product-card');
+      let count = 0;
+      cards.forEach(card => {
+        const checked = card.querySelector('input').checked;
+        card.classList.toggle('selected', checked);
+        if (checked) count++;
+      });
+
+      document.getElementById('selectedCount').textContent = count;
+      const bar = document.getElementById('enquiryBar');
+      if (count > 0) {
+        bar.classList.add('show');
+      } else {
+        bar.classList.remove('show');
+      }
+    }
+
+    function sendWhatsApp() {
+      const selected = [];
+      document.querySelectorAll('.product-card').forEach(card => {
+        if (card.querySelector('input').checked) {
+          selected.push(card.dataset.name);
+        }
+      });
+
+      if (selected.length === 0) {
+        alert('Please select at least one pack first 😊');
+        return;
+      }
+
+      let message = "Hi JW Just Wishes! 👋\n\nI'm interested in the following pack(s):\n\n";
+      selected.forEach((name, i) => {
+        message += `${i + 1}. ${name}\n`;
+      });
+      message += "\nCould you please share more details? Thank you!";
+
+      const url = "https://wa.me/6592359383?text=" + encodeURIComponent(message);
+      window.open(url, '_blank');
+    }
+  </script>
 </body>
 </html>
